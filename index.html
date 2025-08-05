@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to Skolar</title>
+</head>
+<body style="font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;">
+
+  <h1>Welcome to Skolar</h1>
+  <button id="google-signin" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
+    Sign in with Google
+  </button>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    // Import Firebase modules
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBZlxiJxJQ80vuZp2KhNLBLoc0wYDIA4NM",
+      authDomain: "skoler-a3540.firebaseapp.com",
+      projectId: "skoler-a3540",
+      storageBucket: "skoler-a3540.firebasestorage.app",
+      messagingSenderId: "783234298469",
+      appId: "1:783234298469:web:c7e5b40bdc56fd1deacc8c",
+      measurementId: "G-2DGYW36S04"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    // Sign-in handler
+    document.getElementById('google-signin').addEventListener('click', () => {
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          // Optional: store user info or token here
+          window.location.href = "/dashboard"; // redirect on success
+        })
+        .catch((error) => {
+          alert("Sign-in failed: " + error.message);
+        });
+    });
+  </script>
+
+</body>
+</html>
